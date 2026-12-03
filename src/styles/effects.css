@@ -1,0 +1,164 @@
+/* =========================================================
+   Efeitos interativos (hooks/useInteractions.ts)
+   ========================================================= */
+
+/* ---------- Barra de progresso de rolagem ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 45;
+  background: linear-gradient(90deg, var(--red), var(--red-hot));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- Menu: item da seção atual ---------- */
+.site-nav a.is-active {
+  color: var(--white);
+}
+.site-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Cursor ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--red-hot);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    width 0.3s var(--ease),
+    height 0.3s var(--ease),
+    margin 0.3s var(--ease),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+.cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: rgb(224 68 52 / 0.14);
+}
+.cursor-ring.is-press {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+
+/* ---------- Cards com inclinação 3D ---------- */
+.product-card,
+.tasting-card,
+.gallery__list li {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+.product-card:hover,
+.tasting-card:hover,
+.gallery__list li:hover {
+  --lift: -4px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition-duration: 0.15s, 0.3s, 0.4s;
+}
+.tasting-card:hover {
+  box-shadow: 0 26px 40px -28px rgb(20 20 20 / 0.55);
+}
+.highlights__item {
+  display: grid;
+}
+
+/* ---------- Botões magnéticos + brilho deslizando ---------- */
+.btn {
+  translate: var(--mag-x, 0) var(--mag-y, 0);
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--ease),
+    translate 0.35s var(--ease),
+    box-shadow 0.25s;
+}
+.btn,
+.add-btn,
+.chip,
+.stepper__btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn--primary::after,
+.btn--dark::after,
+.btn--whatsapp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  translate: -120% 0;
+  transition: translate 0.7s var(--ease);
+  pointer-events: none;
+}
+.btn--primary:hover::after,
+.btn--dark:hover::after,
+.btn--whatsapp:hover::after {
+  translate: 120% 0;
+}
+
+/* ---------- Onda ao clicar ---------- */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.6s ease-out forwards;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Pequenos detalhes ---------- */
+.chip {
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.25s var(--ease);
+}
+.chip:hover {
+  transform: translateY(-2px);
+}
+.info-card {
+  transition:
+    box-shadow 0.4s var(--ease),
+    border-color 0.3s;
+}
+.info-card:hover {
+  border-color: #c9bfb2;
+  box-shadow: 0 24px 40px -30px rgb(20 20 20 / 0.5);
+}
+.site-footer__col a {
+  transition: color 0.2s, padding-left 0.25s var(--ease);
+}
+.site-footer__col a:hover {
+  padding-left: 6px;
+}

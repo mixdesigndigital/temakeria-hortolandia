@@ -1,0 +1,237 @@
+/* =========================================================
+   Camada temática oriental (Japão) — carregada por último.
+   Para desligar tudo: remova o import em src/main.tsx.
+   ========================================================= */
+:root {
+  --gold: #c9a45c; /* dourado queimado (kin) */
+  --gold-soft: rgb(201 164 92 / 0.55);
+  --gold-faint: rgb(201 164 92 / 0.16);
+  /* ondas seigaiha */
+  --seigaiha-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-opacity='.22' stroke-width='1'%3E%3Cg id='a'%3E%3Ccircle cx='0' cy='32' r='5'/%3E%3Ccircle cx='0' cy='32' r='10'/%3E%3Ccircle cx='0' cy='32' r='15'/%3E%3Ccircle cx='0' cy='32' r='20'/%3E%3Ccircle cx='0' cy='32' r='25'/%3E%3Ccircle cx='0' cy='32' r='30'/%3E%3C/g%3E%3Cuse href='%23a' x='64'/%3E%3Cuse href='%23a' x='32' y='-16'/%3E%3Cuse href='%23a' y='-32'/%3E%3Cuse href='%23a' x='64' y='-32'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23141414' stroke-opacity='.07' stroke-width='1'%3E%3Cg id='a'%3E%3Ccircle cx='0' cy='32' r='5'/%3E%3Ccircle cx='0' cy='32' r='10'/%3E%3Ccircle cx='0' cy='32' r='15'/%3E%3Ccircle cx='0' cy='32' r='20'/%3E%3Ccircle cx='0' cy='32' r='25'/%3E%3Ccircle cx='0' cy='32' r='30'/%3E%3C/g%3E%3Cuse href='%23a' x='64'/%3E%3Cuse href='%23a' x='32' y='-16'/%3E%3Cuse href='%23a' y='-32'/%3E%3Cuse href='%23a' x='64' y='-32'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* ---------- Abertura: sol vermelho (hinomaru) + ondas ---------- */
+/* Ensō: círculo de pincel aberto (zen) em vez do disco vermelho cheio. */
+.hero {
+  background: #000;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  width: min(46vw, 78vh, 620px);
+  aspect-ratio: 1;
+  left: calc(100% - 7.4vw - min(266px, 19vw));
+  top: calc(50% + 4px);
+  translate: -50% -50%;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke-linecap='round'%3E%3Cpath d='M51.8 31.2A84 84 0 1 1 21.1 71.3' stroke='%23c62828' stroke-width='9' stroke-opacity='.92'/%3E%3Cpath d='M47 37A82.5 82.5 0 1 1 25 66' stroke='%23e04434' stroke-width='4' stroke-opacity='.7'/%3E%3Cpath d='M56 26A86 86 0 0 1 150 30' stroke='%23c9a45c' stroke-width='1.2' stroke-opacity='.8'/%3E%3Ccircle cx='100' cy='100' r='68' stroke='%23c9a45c' stroke-width='.6' stroke-opacity='.45'/%3E%3C/svg%3E") center / contain no-repeat,
+    radial-gradient(circle, rgb(198 40 40 / 0.2), transparent 62%);
+  filter: drop-shadow(0 0 22px rgb(198 40 40 / 0.35));
+  animation: enso-in 1.6s var(--ease) both;
+}
+@keyframes enso-in {
+  from { opacity: 0; transform: rotate(-35deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  z-index: -2;
+  background-image: var(--seigaiha-gold);
+  mask-image: linear-gradient(0deg, #000, transparent);
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero::after {
+    width: 86vw;
+    left: 50%;
+    top: 36%;
+  }
+}
+.hero__kanji {
+  color: var(--gold);
+}
+
+/* ---------- Filetes e títulos ---------- */
+.rule,
+.eyebrow--red::after {
+  background: linear-gradient(90deg, var(--red), var(--gold));
+}
+.rule {
+  width: 56px;
+  position: relative;
+}
+.rule::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.eyebrow--red {
+  letter-spacing: 0.3em;
+}
+.title-serif,
+.section-title {
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.2);
+}
+
+/* ---------- Cardápio: 御品書 (o-shinagaki) ---------- */
+.menu__head {
+  position: relative;
+}
+.menu__head::after {
+  content: '御品書';
+  position: absolute;
+  right: 0;
+  top: -8px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: 0.25em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-soft);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 640px) {
+  .menu__head::after {
+    font-size: 2.2rem;
+    top: 0;
+  }
+}
+.menu::before {
+  background-image: var(--seigaiha-gold);
+}
+
+/* ---------- Cards: moldura dourada discreta nos cantos ---------- */
+.product-card {
+  border-radius: 6px;
+  border-color: rgb(201 164 92 / 0.14);
+}
+.product-card:hover {
+  border-color: var(--gold-soft);
+  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.9), 0 0 0 1px var(--gold-faint);
+}
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 1px 12px no-repeat;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.product-card:hover::after {
+  opacity: 0.9;
+}
+.product-card__price {
+  color: var(--gold);
+}
+
+/* ---------- Navegação por categorias ---------- */
+.cat-nav__list button,
+.cat-nav__list a {
+  border-radius: 2px;
+}
+
+/* ---------- Cabeçalho: fio dourado ---------- */
+.site-header.is-scrolled {
+  border-bottom-color: var(--gold-faint);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+}
+
+/* ---------- Seções claras: ondas em nanquim sobre papel de arroz ---------- */
+.section--light {
+  background-image: var(--seigaiha-ink);
+  background-size: 64px 32px;
+}
+
+/* ---------- Rodapé: faixa de ondas + 感謝 ---------- */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 160px;
+  background-image: var(--seigaiha-gold);
+  mask-image: linear-gradient(180deg, #000, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  pointer-events: none;
+}
+.site-footer::after {
+  content: '感謝';
+  position: absolute;
+  right: var(--gutter);
+  bottom: 56px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.3em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-soft);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---------- Modais do produto, foto e 3D ---------- */
+.modal__panel {
+  border: 1px solid var(--gold-faint);
+}
+.modal__price,
+.modal__zoom {
+  color: var(--gold);
+}
+.modal__zoom {
+  border-color: var(--gold-soft);
+}
+.ar-viewer {
+  background:
+    radial-gradient(circle at 50% 38%, rgb(198 40 40 / 0.35) 0, rgb(198 40 40 / 0.35) 24vmin, transparent calc(24vmin + 60px)),
+    #0a0807;
+}
+.ar-viewer::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background-image: var(--seigaiha-gold);
+  mask-image: linear-gradient(0deg, #000, transparent);
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent);
+  pointer-events: none;
+}
+.ar-viewer > * {
+  position: relative;
+  z-index: 1;
+}
+.ar-viewer__close {
+  position: absolute;
+}
+
+/* Cardápio claro: dourado mais escuro para manter o contraste do preço */
+.product-card__price {
+  color: #8a6420;
+}
+.menu__head::after {
+  -webkit-text-stroke-color: rgb(138 100 32 / 0.7);
+  opacity: 0.6;
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Temakeria.com Hortolândia — Cardápio de temakis, sushis e combinados</title>
+    <meta
+      name="description"
+      content="Cardápio da Temakeria.com em Hortolândia: temakis, combinados, hot rolls, pokes, yakissobas e mais. Monte sua sacola e envie o pedido pelo WhatsApp."
+    />
+    <meta name="theme-color" content="#090909" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="images/brand/logo-temakeria-web.webp" type="image/webp" />
+    <!-- Ícone de tela inicial precisa de fundo sólido: usa a versão original (fundo preto). -->
+    <link rel="apple-touch-icon" href="images/brand/logo-temakeria.webp" />
+    <!-- Fotos ilustrativas servidas pelo CDN do Unsplash (src/data/media.ts) -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <!-- Logo da tela de entrada: carrega primeiro -->
+    <link rel="preload" as="image" href="images/brand/logo-temakeria-1100.webp" type="image/webp" />
+
+    <!-- Open Graph / compartilhamento. Adicione og:image e og:url quando houver foto oficial e domínio final. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Temakeria.com Hortolândia" />
+    <meta property="og:title" content="Temakeria.com Hortolândia — Cardápio" />
+    <meta
+      property="og:description"
+      content="Temakis, combinados, hot rolls e muito mais. Monte sua sacola e envie o pedido pelo WhatsApp."
+    />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif; color: #fff; background: #090909">
+        Ative o JavaScript para ver o cardápio e montar seu pedido da Temakeria.com Hortolândia.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

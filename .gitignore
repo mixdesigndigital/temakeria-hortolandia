@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+.DS_Store
+.vite
+out
+
+# certificado de teste (chave privada) e arquivos locais
+.certs
+.claude
+*.tsbuildinfo
+.env*
